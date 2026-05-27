@@ -371,6 +371,135 @@
   .big-claim-text strong { color: var(--rust-soft); font-weight: 600; }
   .big-claim-text em { font-style: italic; color: var(--teal-soft); font-weight: 500; }
 
+  /* ============ LINE MOVED ============ */
+  .line-shift-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .shift-card {
+    padding: 36px 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .shift-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+  .shift-card.past {
+    background: linear-gradient(160deg, #2D3247 0%, #1F243A 100%);
+    color: var(--cream);
+  }
+  .shift-card.past .shift-card-icon {
+    background: rgba(184, 67, 14, 0.25);
+    color: var(--rust-soft);
+  }
+  .shift-card.past .shift-card-label { color: rgba(220, 107, 48, 0.95); }
+  .shift-card.past ul li { opacity: 0.85; }
+
+  .shift-card.present {
+    background: linear-gradient(160deg, var(--rust) 0%, #9F3909 100%);
+    color: var(--cream);
+  }
+  .shift-card.present .shift-card-icon {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--cream);
+  }
+  .shift-card.present .shift-card-label { color: rgba(250, 246, 238, 0.9); }
+
+  .shift-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: grid; place-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .shift-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .shift-card-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .shift-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .shift-card ul li {
+    font-size: 14.5px;
+    line-height: 1.5;
+    padding-left: 20px;
+    position: relative;
+  }
+  .shift-card ul li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    opacity: 0.6;
+  }
+  .shift-card ul li em { font-style: italic; opacity: 0.85; }
+  .shift-card.present ul li strong {
+    color: var(--cream);
+    font-weight: 700;
+    border-bottom: 2px solid rgba(255,255,255,0.4);
+    padding-bottom: 1px;
+  }
+
+  .tough-check {
+    background: linear-gradient(135deg, var(--cream-deep) 0%, var(--cream) 100%);
+    border-radius: 14px;
+    padding: 24px 28px;
+    border-left: 4px solid var(--amber);
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .tough-check-icon {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--cream);
+    display: grid;
+    place-items: center;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(200, 138, 26, 0.3);
+  }
+
+  .tough-check-text {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding-top: 6px;
+  }
+  .tough-check-text strong { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 880px) {
+    .line-shift-grid { grid-template-columns: 1fr; gap: 16px; }
+    .shift-card { padding: 28px 24px; }
+  }
+
   /* ============ VOICES EXPLORER ============ */
   .explorer {
     background: var(--card-bg);
@@ -1399,6 +1528,7 @@
     <div class="nav-brand">SAAY <span class="dot">·</span> Frozen + Live</div>
     <ul class="nav-links" id="navLinks">
       <li><a href="#claim">Claim</a></li>
+      <li><a href="#linemoved">The shift</a></li>
       <li><a href="#voices">Voices</a></li>
       <li><a href="#shape">Shape</a></li>
       <li><a href="#why">Why AI Can't</a></li>
@@ -1450,7 +1580,7 @@
         <div class="hero-stat-label">Implications</div>
       </div>
       <div class="hero-stat">
-        <div class="hero-stat-num" data-target="6">0</div>
+        <div class="hero-stat-num" data-target="7">0</div>
         <div class="hero-stat-label">Quiz questions</div>
       </div>
     </div>
@@ -1473,10 +1603,55 @@
   </div>
 </section>
 
+<!-- THE LINE MOVED -->
+<section id="linemoved">
+  <div class="container">
+    <div class="section-num reveal">02</div>
+    <h2 class="reveal delay-1">Before we name the voices — <em>the line moved</em>.</h2>
+    <p class="section-lede reveal delay-2">Five years ago, the human edge in cognitive work was <strong>"I notice patterns from past experience."</strong> That's no longer the line. AI is now better at it than most of us are. Be tough on yourself — and on this brief — about where the line actually sits today.</p>
+
+    <div class="line-shift-grid reveal delay-3">
+      <div class="shift-card past">
+        <div class="shift-card-icon">▶</div>
+        <div class="shift-card-label">What used to feel humans-only</div>
+        <div class="shift-card-title">Now AI does this</div>
+        <ul>
+          <li>Finding the <em>4:47 PM gridlock on rainy Tuesdays</em> pattern from millions of trips</li>
+          <li>Knowing this judge tends to reject procedural arguments on Mondays</li>
+          <li>Spotting the rising customer-complaint theme in 5,000 tickets</li>
+          <li>Generating ten contrarian positions on demand</li>
+          <li>Writing warm, validating, empathetic-sounding responses</li>
+          <li>Producing 12 sales-deck variants tailored to industry and persona</li>
+          <li>Catching microexpressions on video</li>
+        </ul>
+      </div>
+      <div class="shift-card present">
+        <div class="shift-card-icon">●</div>
+        <div class="shift-card-label">What is actually still humans-only</div>
+        <div class="shift-card-title">The line is sharper, smaller, and weirder than people think</div>
+        <ul>
+          <li><strong>The live moment</strong> — reading the deviation happening RIGHT NOW, before any record of it exists</li>
+          <li><strong>The social layer</strong> — what was deliberately not said, the political motive behind what was said</li>
+          <li><strong>Counterfactual reading</strong> — what didn't happen because of an action that was never recorded</li>
+          <li><strong>Bearing social cost</strong> — saying what's true when consensus suppresses it, through years of derision</li>
+          <li><strong>Generating new causal models</strong> — not new combinations of existing ones, a genuinely new theory of <em>why</em></li>
+          <li><strong>Setting the agenda</strong> — knowing what to <em>ask</em> next, not just what to answer</li>
+          <li><strong>Access</strong> — a 30-year network nobody can replicate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tough-check reveal delay-4">
+      <div class="tough-check-icon">!</div>
+      <div class="tough-check-text"><strong>The toughness check:</strong> if any example in this brief sounds like something AI could do today — push back. That's the right instinct. Most "humans-only" claims that sound obvious are actually pattern problems AI now eats. The real human work is sharper than that.</div>
+    </div>
+  </div>
+</section>
+
 <!-- EIGHT VOICES EXPLORER -->
 <section id="voices">
   <div class="container">
-    <div class="section-num reveal">02 · Interactive</div>
+    <div class="section-num reveal">03 · Interactive</div>
     <h2 class="reveal delay-1">The eight voices — click any name to explore.</h2>
     <p class="section-lede reveal delay-2">Each thinker uses different words. They're all describing the same thing. The third column is the one that matters most right now: <strong>concrete examples of cognitive work</strong> — the kind of thinking AI can now imitate — where this knowledge actually shows up.</p>
 
@@ -1510,7 +1685,7 @@
 <!-- ONE SHAPE -->
 <section id="shape">
   <div class="container">
-    <div class="section-num reveal">03</div>
+    <div class="section-num reveal">04</div>
     <h2 class="reveal delay-1">The one shape behind all eight.</h2>
     <p class="section-lede reveal delay-2">Strip the differences in vocabulary, and they're all saying the same thing.</p>
     <div class="one-shape reveal delay-3">
@@ -1524,21 +1699,22 @@
 <!-- WHY AI CAN'T -->
 <section id="why">
   <div class="container">
-    <div class="section-num reveal">04 · Part A</div>
+    <div class="section-num reveal">05 · Part A</div>
     <h2 class="reveal delay-1">Why AI cannot replace everything humans do.</h2>
     <p class="section-lede reveal delay-2">Picture AI as <strong>the world's most extraordinary photograph</strong> of all the work humans have ever done. Stunning resolution. Every detail captured. You can study it forever. But the photograph cannot take the <em>next</em> photograph — that requires standing where the camera stands, in the new moment, in new light.</p>
 
     <div class="reasons-panel reveal delay-3">
       <div class="reasons-header">
-        <span>Five reasons, one per thinker</span>
-        <span class="count">5 / 8 voices</span>
+        <span>Six reasons, one per thinker</span>
+        <span class="count">6 / 8 voices</span>
       </div>
       <div class="reasons-list">
-        <div class="reason-row"><div class="reason-who">Scott</div><div class="reason-arrow">→</div><div class="reason-claim">Metis is always <strong>now</strong>. AI's metis is from <strong>then</strong>.</div></div>
-        <div class="reason-row"><div class="reason-who">Hayek</div><div class="reason-arrow">→</div><div class="reason-claim">The knowledge lives in millions of heads. <strong>No model can suction it all up.</strong></div></div>
-        <div class="reason-row"><div class="reason-who">Sutherland</div><div class="reason-arrow">→</div><div class="reason-claim">The "redundant" human was doing <strong>30 invisible jobs</strong>. Cut them and you find out which 30 — the hard way.</div></div>
-        <div class="reason-row"><div class="reason-who">Hassabis</div><div class="reason-arrow">→</div><div class="reason-claim">AI is compressed past experience. <strong>It has no live experience of right now.</strong></div></div>
-        <div class="reason-row"><div class="reason-who">Pattern Break</div><div class="reason-arrow">→</div><div class="reason-claim">Each new context may follow new rules. <strong>Only a human on the ground can check whether old rules still hold.</strong></div></div>
+        <div class="reason-row"><div class="reason-who">Scott</div><div class="reason-arrow">→</div><div class="reason-claim">AI sees the <strong>documented pattern</strong>. The human sees the <strong>live deviation</strong> from the pattern — right now, in this room, before any record of it exists.</div></div>
+        <div class="reason-row"><div class="reason-who">Hayek</div><div class="reason-arrow">→</div><div class="reason-claim">Some signals live <strong>outside what data can be</strong> — the polite "yes" that came with a seat-shift, the social motive behind the request, what was visibly not-said.</div></div>
+        <div class="reason-row"><div class="reason-who">Sutherland</div><div class="reason-arrow">→</div><div class="reason-claim">The "redundant" human was doing <strong>counterfactual work</strong> — preventing bad outcomes AI cannot see because they didn't happen.</div></div>
+        <div class="reason-row"><div class="reason-who">Hassabis</div><div class="reason-arrow">→</div><div class="reason-claim">AI is <strong>yesterday's broth concentrated</strong>. The cook is tasting today's. The room is where new data is — and AI cannot stand in the room.</div></div>
+        <div class="reason-row"><div class="reason-who">Pattern Break</div><div class="reason-arrow">→</div><div class="reason-claim">AI applies the old playbook confidently to new substrates. Only a human says <strong>"the substrate changed — stop applying it."</strong></div></div>
+        <div class="reason-row"><div class="reason-who">Thiel</div><div class="reason-arrow">→</div><div class="reason-claim">AI generates contrarian positions cheaply. <strong>AI does not bear the social cost of holding one through years of derision.</strong> Skin in the game is who's speaking, not what's said.</div></div>
       </div>
     </div>
 
@@ -1552,7 +1728,7 @@
 <!-- DUET -->
 <section id="duet">
   <div class="container">
-    <div class="section-num reveal">05 · Part B</div>
+    <div class="section-num reveal">06 · Part B</div>
     <h2 class="reveal delay-1">Why the future of innovation is <em>a duet</em>.</h2>
     <p class="section-lede reveal delay-2">If AI is frozen-wisdom-at-scale and humans are live-wisdom-in-context, the best innovation isn't either alone. It's the <strong>handshake</strong> between them.</p>
 
@@ -1594,7 +1770,7 @@
 <!-- DUET BUILDER -->
 <section id="builder">
   <div class="container">
-    <div class="section-num reveal">06 · Interactive</div>
+    <div class="section-num reveal">07 · Interactive</div>
     <h2 class="reveal delay-1">Build a duet for your own work.</h2>
     <p class="section-lede reveal delay-2">Pick the kind of task you're thinking about. The page shows what AI should do, what only the human should do, and why neither alone is enough.</p>
 
@@ -1617,14 +1793,14 @@
 <!-- QUIZ -->
 <section id="quiz">
   <div class="container">
-    <div class="section-num reveal">07 · Interactive</div>
+    <div class="section-num reveal">08 · Interactive</div>
     <h2 class="reveal delay-1">Can AI do this — yes or no?</h2>
     <p class="section-lede reveal delay-2">Six real cognitive-work moments. For each one, decide whether today's AI can handle it on its own. Then see which thinker explains the answer.</p>
 
     <div class="quiz-wrap reveal delay-3">
       <div class="quiz-header">
         <div class="quiz-header-text">The <strong>"Can AI Do This?"</strong> Test</div>
-        <div class="quiz-progress-text" id="quizProgressText">Question 1 of 6</div>
+        <div class="quiz-progress-text" id="quizProgressText">Question 1 of 7</div>
       </div>
       <div class="quiz-progress-bar">
         <div class="quiz-progress-fill" id="quizProgressFill"></div>
@@ -1666,7 +1842,7 @@
 <!-- IMPLICATIONS -->
 <section id="implications">
   <div class="container">
-    <div class="section-num reveal">08</div>
+    <div class="section-num reveal">09</div>
     <h2 class="reveal delay-1">Three implications for the C-suite.</h2>
     <p class="section-lede reveal delay-2">Concrete moves that follow from the frame.</p>
 
@@ -1699,7 +1875,7 @@
 <!-- SCHEMATIC -->
 <section>
   <div class="container">
-    <div class="section-num reveal">09</div>
+    <div class="section-num reveal">10</div>
     <h2 class="reveal delay-1">The whole argument in one picture.</h2>
     <p class="section-lede reveal delay-2">Drop this directly into NotebookLM or any infographic tool. Each box becomes a panel; each arrow a transition.</p>
 
@@ -1728,7 +1904,7 @@
 <!-- CLOSING TEST -->
 <section>
   <div class="container">
-    <div class="section-num reveal">10</div>
+    <div class="section-num reveal">11</div>
     <h2 class="reveal delay-1">The test you can use this week.</h2>
     <div class="test-block reveal delay-2">
       <div class="test-label">A single sentence to carry into any decision</div>
@@ -1747,74 +1923,82 @@
 <script>
   // ============ DATA ============
   const voices = [
-    { num: '01', name: 'James C. Scott', term: 'metis', concept: 'Real-world know-how only grows in real contexts.', plain: "The best pizza maker in Naples can't just hand you \"how to make pizza.\" You have to be there for a few years.", work: "<strong>The senior litigator</strong> who knows which judge will react to which argument on which Monday morning — and which one to drop before the hearing starts.", why: "The cues are local, current, and never written down. The judge's mood today isn't in any training set." },
-    { num: '02', name: 'Friedrich Hayek', term: 'the knowledge problem', concept: 'Useful knowledge is scattered across millions of minds. No central system collects it all.', plain: 'Every Uber driver knows which streets gridlock at 4:47 PM on a rainy Tuesday. No single map can ever hold all of it.', work: "<strong>The product manager</strong> who knows the \"small\" feature request from one customer is actually being whispered by forty sales reps in private — and the CRM doesn't show it.", why: 'The signal lives in conversations that were never recorded, never logged, never made it into any dataset.' },
-    { num: '03', name: 'Peter Drucker', term: 'create a customer', concept: 'The test of whether your work matters is outside your building, not inside it.', plain: 'The only person who can tell you if your sneakers are cool is the kid actually trying them on at recess.', work: '<strong>The founder</strong> who scrapped a beautifully argued 20-page strategy because two real customers gave the same shrug at the same slide.', why: "A shrug isn't text. AI reads what customers say. Only a human reads what they don't say." },
-    { num: '04', name: 'Rory Sutherland', term: 'the doorman fallacy', concept: "Cut what looks redundant and you'll destroy the unmeasured thing it was actually doing.", plain: 'Fire the hotel doorman because he "just opens doors" and you find out later he was also doing 30 other invisible jobs.', work: '<strong>The executive assistant</strong> who blocks the wrong meeting before it gets booked — and the <strong>senior engineer</strong> who knows which "small refactor" will quietly break three other teams.', why: 'The invisible jobs are invisible *to the system* too. AI optimizes what it can see, then accidentally deletes the rest.' },
-    { num: '05', name: 'Demis Hassabis', term: 'compressed residue of experience', concept: 'An AI model is the squeezed-out juice of past experience. It has no new experience of its own.', plain: 'A genius cookbook holds the wisdom of 1,000 chefs. The cookbook still cannot taste your soup right now.', work: "<strong>The financial analyst</strong> who has read every 10-K but has never sat across a CEO and watched the eyes flicker when the question turned to churn. <strong>The doctor</strong> who knows the textbook differential but spots that this patient hasn't slept in three nights — and that's the actual signal.", why: 'AI has the textbook. Humans have the room. The room is where the new data lives.' },
-    { num: '06', name: 'Peter Thiel', term: 'the contrarian truth', concept: 'The valuable ideas are the ones almost nobody agrees with you on.', plain: 'If the whole school agrees about a band, that opinion is worth zero. The kid who hears something nobody else hears has the real ear.', work: '<strong>The strategist</strong> who said no to the acquisition target everyone else bid up — and the <strong>researcher</strong> who quietly held the unpopular hypothesis until the field came around five years later.', why: 'AI is trained on what most people thought. It converges on consensus by design. The contrarian truth is the one consensus would have argued against.' },
-    { num: '07', name: 'Pattern Break', term: 'SAAY-internal', concept: "Each new technology may follow its own rules. Don't assume the old playbook still works.", plain: "Just because the bike helmet fits doesn't mean it works on a jet ski. New thing → check whether the old rules still apply.", work: '<strong>The consultant</strong> who refused to apply the playbook from the last industry transition because this one has different physics — and the <strong>regulator</strong> who recognized AI isn\'t social media isn\'t telecom and needs a fresh framework.', why: 'AI is trained on the old playbook. Applying it to a domain where the playbook silently broke is exactly the failure mode Pattern Break exists to catch.' },
-    { num: '08', name: 'The contrarian habit', term: 'your own', concept: 'Reach for the second-most-obvious move. The first one has already been arbitraged.', plain: 'If everyone is digging for gold in the same spot, dig somewhere else. The good spots are the ones nobody crowded yet.', work: '<strong>The negotiator</strong> who proposes the third option neither side has named — and the <strong>board member</strong> who asks the question nobody asked because everyone assumed it had been answered.', why: "Same reason as Thiel. AI's training pulls it toward the most-obvious move. Humans have to deliberately reach for the second-most-obvious one." }
+    { num: '01', name: 'James C. Scott', term: 'metis', concept: 'Real-world know-how only grows in real contexts. It is always live.', plain: "The grandmother who tastes the broth and adjusts the salt without measuring. The cookbook has the recipe. She has *this batch*, *this stove*, *today's tomatoes* on her tongue.", work: "<strong>The litigator</strong> who walks into court Monday morning and catches the judge's clerk shaking her head almost imperceptibly at opposing counsel — and pivots her opening, dropping the procedural argument she had ready. The clerk's signal isn't in any dataset and won't be tomorrow either.", why: "AI can learn 'this judge dislikes procedural arguments on Mondays' from any documented rulings record — that's just pattern data. What AI can't see is the clerk's signal that says <strong>'forget the Monday pattern — today is something else.'</strong> The pattern is what AI sees. The deviation from the pattern, right now, in this room, is what only a human can see." },
+    { num: '02', name: 'Friedrich Hayek', term: 'the knowledge problem', concept: 'Useful knowledge lives partly in places that cannot be turned into data — body language, social context, what is deliberately NOT said.', plain: "The bartender who clocks that the regular at table 4 is on his third gin tonight, not his usual second — and that means something is wrong. The POS shows two drinks served. The third one *is* the signal.", work: "<strong>The PM in a customer call</strong> who hears the buyer say 'yes, we'd use that' while shifting in his seat and changing the topic. She reads the micro-evasion as <em>he's being polite — he won't actually use it</em>. That moment of polite deflection won't show up in the transcript, the survey, or the deal-tracker.", why: "Even if every call is transcribed and every sentence sentiment-scored, AI captures <strong>what was said</strong>. The PM is reading <strong>what was visibly not-meant</strong>. The signal isn't absent from the dataset because of a recording gap — it's outside what data <em>can be</em>." },
+    { num: '03', name: 'Peter Drucker', term: 'create a customer', concept: 'The customer often does not know — or cannot say — why they bought.', plain: "The chef who notices the regulars stopped coming on Thursdays. The menu didn't change. The neighborhood did. The chef figured it out because she walks the block.", work: "<strong>The founder</strong> who recognizes that her first 10 paying customers all bought for the same hidden reason — one she never wrote in the marketing copy — and bets the company on the hidden reason, not on the messaging that supposedly worked.", why: "AI can summarize what customers <em>said</em> about why they bought. The founder is decoding what they <strong>bought for</strong> — which is often not what they said, and which they may not even know themselves. The interpretive leap requires being in the same room with the same people more than once, over time, and noticing what doesn't match." },
+    { num: '04', name: 'Rory Sutherland', term: 'the doorman fallacy', concept: 'The most valuable work is often counterfactual — the bad outcomes that did not happen because someone quietly prevented them.', plain: "The school librarian doesn't just shelve books. She notices the kid who has been sitting alone all week. Cut her role to 'books per shelf' and you only find out which kids you missed *later*.", work: "<strong>The executive assistant</strong> who realizes the meeting Sarah just asked for is actually Sarah trying to surface a concern she can't put in writing — so instead of booking the meeting, she creates a 1:1 with the CEO and lets Sarah raise the concern directly. The EA didn't <em>schedule</em>. She did political translation.", why: "AI optimizes the request <em>as given</em>. It cannot read the unstated motive behind the request — because the motive lives in social history, body language, and the political weather of the org. <strong>The work is reading the question behind the question</strong>, not booking the calendar." },
+    { num: '05', name: 'Demis Hassabis', term: 'compressed residue of experience', concept: 'An AI model is yesterday\'s wisdom concentrated. Humans are tasting today.', plain: "A genius cookbook holds the squeezed-out wisdom of 1,000 chefs. The cookbook still cannot taste your soup right now and tell you it's a touch over-salted.", work: "<strong>The analyst</strong> who sits across the CEO and CFO and notices the CEO deferred to the CFO on a question the CFO shouldn't have been answering — and infers there has been an internal power shift the press releases won't reflect for six months.", why: "AI can recognize linguistic patterns in earnings calls. The analyst is reading the <strong>social hierarchy in the room</strong> — who defers to whom on which question. That hierarchy is generated and re-generated in real-time interactions; it has no permanent record because the people in it can't admit it exists." },
+    { num: '06', name: 'Peter Thiel', term: 'the contrarian truth', concept: 'The contrarian truth that matters isn\'t an alternative position. It\'s an alternative position someone is willing to bet a career on.', plain: "The investor who isn't smarter than the crowd — she just <strong>bears the social cost</strong> of being wrong in public when everyone else is being wrong in private.", work: "<strong>The researcher</strong> who proposes a hypothesis the field will reject not because the evidence isn't there, but because accepting it would require the field to give up something they have collectively committed to. The hypothesis is right. The work is bearing the years of professional discomfort until it becomes safe to say.", why: "AI can generate contrarian positions at will — they're just inversions of consensus. But AI doesn't <strong>bear the social cost</strong> of holding the unpopular view through years of derision. The contrarian truth that earns its keep isn't 'an alternative position generated on demand' — it's <em>a position someone is willing to bet a career on</em>. Skin in the game isn't a feature of the output; it's a feature of who is speaking." },
+    { num: '07', name: 'Pattern Break', term: 'SAAY-internal', concept: "The hardest catch is the moment when the old playbook still SOUNDS right but the underlying substrate has changed.", plain: "The driver who's used to ice in winter but realizes the rain *on top* of the ice is different physics. The old habits will spin the car out.", work: "<strong>The product leader</strong> who has to decide whether to apply the freemium playbook to an AI product — and recognizes the unit economics break under freemium because AI costs scale <em>per query</em>, unlike software where marginal cost is near zero. The OLD playbook assumed free distribution was effectively free. The NEW situation has variable cost per use.", why: "AI is trained on the old playbook and will reach for it confidently when the new situation looks similar. The Pattern Break catch is the moment a human says <strong>'this looks similar, but the substrate underneath is different — stop applying the playbook.'</strong> That requires being <em>outside</em> the playbook AI is inside." },
+    { num: '08', name: 'The contrarian habit', term: 'your own', concept: 'The work is not seeing the unasked question. It is having the standing — and the courage — to name it.', plain: "The friend who notices the whole group is dancing around the obvious question — and asks it. Most of the work is having the standing to ask, not generating the question.", work: "<strong>The board member</strong> who recognizes the question nobody is asking is being avoided not because it's not obvious but because the CEO would have to acknowledge a personal investment in the answer. Asks it anyway.", why: "AI can generate the unasked question in seconds. AI has <strong>no standing in the room</strong> to ask it, no relationship to risk by asking, and no judgment about <em>when</em> the asking is useful vs. premature. The work is social and political, not generative." }
   ];
 
   const builderTasks = [
-    { id: 'strategy', icon: '◆', label: 'Strategy', ai: 'Surface every option, summarize every competitor, draft every memo.', human: 'Pick the <strong>contrarian truth</strong> Thiel asks for — the one almost nobody agrees with you on.', why: 'AI converges on the consensus answer. Consensus answers have already been arbitraged.' },
-    { id: 'operations', icon: '▣', label: 'Operations', ai: 'Identify the "redundant" roles on paper.', human: 'Stop and ask the <strong>doorman question</strong> — what 30 invisible things does this person actually do?', why: 'AI sees the org chart. Humans see the corridor conversation that prevented yesterday\'s lawsuit.' },
-    { id: 'customer', icon: '♥', label: 'Customer', ai: 'Mine every review, ticket, and transcript.', human: 'Sit with the actual customer Drucker described. <strong>Watch their face.</strong>', why: 'AI tells you what customers said. Only a human can tell you what they meant and what they\'re about to want next.' },
-    { id: 'hiring', icon: '●', label: 'Hiring', ai: 'Screen 500 résumés, surface the ten that match the job spec on paper.', human: 'Sit in the room. <strong>Notice the candidate who answered the question the interviewer was actually asking</strong> — not the one written on the page.', why: 'A great hire usually has a metis the job spec couldn\'t describe. AI can\'t see what isn\'t in the spec.' },
-    { id: 'roadmap', icon: '▲', label: 'Roadmap', ai: 'Cluster thousands of feature requests, tickets, and survey responses into themes.', human: 'Apply the <strong>Pattern Break check</strong>. Is this new thing actually like the old thing, or is it a different category that needs a new playbook?', why: 'AI extrapolates from past patterns. Humans notice when the pattern just broke.' },
-    { id: 'compliance', icon: '◉', label: 'Compliance', ai: 'Read all regulations, every policy, every prior filing — flag any line that triggers a rule.', human: 'Make the call when the law and the spirit point in different directions. <strong>Run the four-lens engine on the close ones.</strong>', why: 'Rules don\'t cover every situation. Judgment is what fills the gap.' },
-    { id: 'pitch', icon: '◐', label: 'Sales pitch', ai: 'Generate 12 variants of the deck, tailored to industry, persona, and stage.', human: 'Read the room. <strong>Drop slide 14 when the buyer\'s eyes glaze.</strong> Pivot in real time to the unspoken objection.', why: 'AI prepares the menu. Only a human can taste-test mid-meal.' }
+    { id: 'strategy', icon: '◆', label: 'Strategy', ai: 'Surface every option, summarize every competitor, draft every memo, generate ten contrarian positions on demand.', human: 'Decide <strong>which contrarian read to back with the company\'s scarce resources</strong> — and bear the social cost of being publicly wrong if it doesn\'t pay off.', why: 'AI generates contrarian options cheaply. <strong>It does not bear the consequences of picking one.</strong> A contrarian truth without skin in the game is just an opinion. The choice — and the willingness to be wrong in public — is the work.' },
+    { id: 'operations', icon: '▣', label: 'Operations', ai: 'Identify the "redundant" roles on paper using documented task data and ROI calculations.', human: 'Run the <strong>doorman counterfactual</strong>: what bad outcomes did <em>not</em> happen this quarter because this person quietly intervened? If you can\'t name three, you don\'t have the data to cut.', why: 'AI optimizes the visible work. Counterfactual work — <strong>the meetings that didn\'t happen, the lawsuits that didn\'t land, the escalations that quietly de-escalated</strong> — is invisible by definition. AI deletes what it cannot see, then the cost shows up six months later.' },
+    { id: 'customer', icon: '♥', label: 'Customer', ai: 'Mine every review, ticket, transcript, and sentiment-score the language.', human: 'Sit in the room. <strong>Notice the polite "yes" that came with the seat-shift and the topic-change.</strong> Read the social motive behind the answer, not the answer itself.', why: 'AI captures what customers <em>said</em>. The signal is often in <strong>what they were too polite to say</strong>, what they changed the subject to instead, and how their body changed when the topic shifted. That signal is outside what data can be.' },
+    { id: 'hiring', icon: '●', label: 'Hiring', ai: 'Screen 500 résumés, run structured-interview rubrics, score answers against trained patterns.', human: 'Notice the candidate who answered the question <strong>the interviewer didn\'t know they were asking</strong> — the underlying organizational concern hidden under the surface question. That candidate has metis for the role; the others have rehearsed answers.', why: 'AI scores against the rubric. The rubric only captures what the org has learned to ask. <strong>The best hires answer the question the org hasn\'t learned to ask yet</strong> — and only a human in the room can tell whether the answer was lucky, rehearsed, or genuinely metis-shaped.' },
+    { id: 'roadmap', icon: '▲', label: 'Roadmap', ai: 'Cluster thousands of feature requests, tickets, and survey responses into themes ranked by frequency and impact.', human: 'Apply the <strong>Pattern Break check</strong>: the most-requested feature might be the one the past playbook would ship — but the substrate has changed (AI-native users, new monetization physics, etc.) and the playbook is now wrong.', why: 'AI extrapolates from past patterns and ranks by past signal. <strong>It cannot tell you the playbook itself just broke.</strong> That requires standing outside the playbook and recognizing the new substrate — which is a meta-move AI doesn\'t naturally make.' },
+    { id: 'compliance', icon: '◉', label: 'Compliance', ai: 'Read every regulation, policy, and prior filing. Flag any line that triggers a rule. Generate the safe-default response.', human: 'Make the call when <strong>following the rule literally creates the harm the rule was written to prevent</strong>. Decide when the spirit overrides the letter — and own the consequences when the regulator asks why you deviated.', why: 'AI follows the rules as written. Real compliance often turns on judgment calls where literal compliance creates the harm. <strong>Those calls require someone willing to bear personal liability for the deviation.</strong> AI cannot stand in the dock.' },
+    { id: 'pitch', icon: '◐', label: 'Sales pitch', ai: 'Generate 12 variants of the deck, tailored to industry, persona, and stage.', human: '<strong>Mid-meeting, drop slide 14 when the buyer\'s eyes glaze and the room goes quiet.</strong> Pivot in real time to the unspoken objection — and recognize that the buyer\'s deputy just shifted in her chair because she\'s the actual decision-maker, not the person you\'re pitching at.', why: 'AI prepares the menu. <strong>Only a human can re-cook the meal mid-meeting</strong> when the room signals it wants something different — and only a human can read the social hierarchy in the room to know whose signal to follow.' }
   ];
 
   const quizItems = [
     {
-      question: 'Can AI replace this?',
-      scenario: '<strong>Scenario:</strong> A senior trial lawyer needs to decide which of three legal arguments to lead with on Monday morning, given that the assigned judge is known to react badly to procedural pedantry on Mondays.',
+      question: 'Can AI do this?',
+      scenario: "<strong>Scenario:</strong> A litigator walks into court Monday morning. Her case has a procedural argument that an AI tool — trained on this judge's documented ruling history — has flagged as having a 38% success rate on Mondays. As court opens, the judge's clerk, who the litigator has known for years, makes brief eye contact and shakes her head almost imperceptibly. The litigator pivots — drops the procedural argument she had ready.",
       correct: 'no',
-      explainRight: "Right. The signal — *Mondays specifically*, *this judge specifically* — is live, local, and never written down. AI can summarize case law, but it can't read the courtroom calendar like a 20-year veteran does.",
-      explainWrong: "Actually no. The signal — *Mondays specifically*, *this judge specifically* — is live, local, and never written down. AI can summarize case law but it can't read the courtroom calendar like a 20-year veteran does.",
-      thinker: 'Lens: James C. Scott — metis is always *now*.'
+      explainRight: "Right. <strong>AI can give you the 38% success rate</strong> — that's pattern data on documented rulings, exactly AI's strength. What AI cannot see is the clerk's signal that says <em>'forget the Monday pattern — today is something else.'</em> The pattern is what AI gets. The live deviation, right now, in this room, with a person AI has no relationship to, is what only the human can read.",
+      explainWrong: "Push back on this one. <strong>AI absolutely can produce the 38% Monday success rate</strong> from documented rulings — that's pattern work it does well. But the work in the scenario isn't the pattern. It's the clerk's almost-imperceptible head-shake — a live signal from a person AI has no relationship to, that won't be in any dataset tomorrow either.",
+      thinker: 'Lens: James C. Scott — metis is the live deviation from the documented pattern.'
     },
     {
-      question: 'Can AI replace this?',
-      scenario: '<strong>Scenario:</strong> Reading 5,000 customer support tickets and clustering the complaints into the top 10 underlying themes for the quarterly product review.',
+      question: 'Can AI do this?',
+      scenario: '<strong>Scenario:</strong> Reading 5,000 customer support tickets from the last quarter and clustering the complaints into the top 10 underlying themes — including surfacing the rising theme that wasn\'t in last quarter\'s top 10.',
       correct: 'yes',
-      explainRight: "Right. This is exactly what AI is great at — scale + pattern over written text that already exists in the dataset. The human's job here is what to *do* with the clusters, not to produce them.",
-      explainWrong: "Actually yes — this is one of the things AI does well. Scale + pattern over written text that already exists in the dataset. The human's job here is what to *do* with the clusters, not to produce them.",
+      explainRight: "Right. This is exactly what AI eats for breakfast — scale + pattern over documented text. <strong>The human's job here isn't to do the clustering; it's to decide what to do with the clusters</strong> (and to notice if the data itself has a blind spot).",
+      explainWrong: "Push back the other way. <strong>AI does this better than humans now</strong> — 5,000 tickets is exactly the scale + pattern work AI handles in minutes. Don't romanticize it. The human's job here is what to do with the clusters, not to produce them.",
       thinker: 'Lens: Hassabis — compressed residue plus scale is AI\'s strongest move.'
     },
     {
-      question: 'Can AI replace this?',
-      scenario: '<strong>Scenario:</strong> A product manager has to decide whether a single customer\'s feature request is a one-off or actually represents a quiet pattern that 40 sales reps are hearing in private.',
+      question: 'Can AI do this?',
+      scenario: '<strong>Scenario:</strong> A PM is on a customer call. The buyer says "yes, we\'d use that feature" — and then shifts in his seat and changes the topic. The call is fully transcribed, the audio is sentiment-scored, the words are positive. The PM categorizes the feature as <em>fake-positive — they won\'t actually use it</em> and de-prioritizes it on the roadmap.',
       correct: 'no',
-      explainRight: 'Right. The signal lives in private conversations the CRM never captured. Hayek\'s knowledge problem applied inside your own building — the scattered knowledge doesn\'t make it into the dataset.',
-      explainWrong: 'Actually no. The signal lives in private conversations the CRM never captured. Hayek\'s knowledge problem applied inside your own building — the scattered knowledge doesn\'t make it into the dataset.',
-      thinker: 'Lens: Friedrich Hayek — the knowledge problem.'
+      explainRight: "Right. <strong>Even with the full transcript and sentiment scoring</strong>, AI captures what was said — 'yes, we'd use that.' Reading the seat-shift + topic-change as polite evasion is reading <em>what was visibly not-meant</em>. The signal isn't absent because of a recording gap. It's outside what data can be.",
+      explainWrong: "Push back. Even with sentiment scoring and a perfect transcript, the words say <em>positive</em>. The PM is reading the seat-shift and topic-change as <strong>what was deliberately not-meant</strong>. That's outside what text + voice data can capture, no matter how detailed.",
+      thinker: 'Lens: Hayek — the knowledge that lives outside what data can be.'
     },
     {
-      question: 'Can AI replace this?',
-      scenario: '<strong>Scenario:</strong> Drafting twelve variants of a sales deck, each tailored to a different industry, persona, and deal stage.',
+      question: 'Can AI do this?',
+      scenario: '<strong>Scenario:</strong> Drafting twelve variants of a sales deck, each tailored to a different industry, persona, and deal stage — with industry-specific examples, role-specific value framings, and stage-appropriate calls to action.',
       correct: 'yes',
-      explainRight: "Right. Twelve tailored drafts is exactly the kind of scale-and-personalize work AI accelerates by 50×. The human still has to read the room and decide which variant to ship — but the drafting itself is AI's strength.",
-      explainWrong: "Actually yes — the drafting itself is AI's strength. Twelve tailored variants is scale-and-personalize work AI does in minutes. The human still has to read the room and decide which variant to ship.",
+      explainRight: "Right. <strong>Twelve tailored drafts is exactly the kind of scale-and-personalize work AI now does in minutes.</strong> The human still has to read the room and decide which variant to ship — and pivot mid-meeting if needed — but the drafting itself is AI's strength now.",
+      explainWrong: "Push back the other way. <strong>The drafting itself is AI's strength now.</strong> Twelve tailored variants is scale-and-personalize work AI does in minutes. The human's job is what comes AFTER — reading the room, picking the variant, pivoting mid-meeting.",
       thinker: 'Lens: Hassabis — AI as scale-multiplier on first drafts.'
     },
     {
-      question: 'Can AI replace this?',
-      scenario: '<strong>Scenario:</strong> An ops leader is about to approve cutting an executive assistant role flagged by AI as "low ROI by tasks per week." The assistant has been blocking 3–4 bad meetings per week before they got booked.',
+      question: 'Can AI do this?',
+      scenario: '<strong>Scenario:</strong> An ops leader is about to approve cutting an executive assistant role flagged by AI as "low ROI by tasks per week." The AI model has accurately measured everything the EA does. But the EA has been quietly blocking 3–4 bad meetings per week before they got booked — meetings that, by definition, don\'t exist in any calendar log.',
       correct: 'no',
-      explainRight: "Right. The doorman fallacy in the wild. The role looks redundant on paper because the most valuable work — *the meetings that never happened* — is invisible to the metrics system.",
-      explainWrong: "Actually no. This is the doorman fallacy in the wild. The role looks redundant on paper because the most valuable work — *the meetings that never happened* — is invisible to the metrics system.",
-      thinker: 'Lens: Rory Sutherland — the doorman fallacy.'
+      explainRight: "Right. <strong>This is the doorman fallacy at the data layer.</strong> The most valuable work — the meetings that DIDN'T happen because the EA quietly intervened — is counterfactual and invisible to the metrics system. AI optimizes against what it can see; the cost shows up months later when those meetings start happening because nobody is blocking them.",
+      explainWrong: "Push back. The data here is honest — it shows what the EA actually does. But <strong>it cannot show what didn't happen because of the EA</strong>. Counterfactual work is invisible to data by construction. AI deletes what it cannot see.",
+      thinker: 'Lens: Rory Sutherland — the doorman fallacy on counterfactual work.'
     },
     {
-      question: 'Can AI replace this?',
-      scenario: "<strong>Scenario:</strong> A board is evaluating an acquisition target that every analyst's model rates as a strong buy. One director has a quiet sense that there's a regulatory shift coming nobody is pricing in.",
+      question: 'Can AI do this?',
+      scenario: '<strong>Scenario:</strong> A user is venting in a chat about a frustrating day at work — their boss was unfair, the team didn\'t back them up. The AI assistant responds with warmth, validates the feeling, gently surfaces a question about what the user wants to do next, and offers a small reframe without dismissing the frustration.',
+      correct: 'yes',
+      explainRight: "Right. <strong>This is genuinely AI's strength now</strong> — and it surprises people. Empathetic-sounding text generation is one of the things modern AI does well. The line is sharper than 'AI is cold, humans are warm.' What AI <em>can't</em> do is tell whether the warmth landed, whether the user is actually feeling better, or whether the relationship deepened — that requires being human, in relationship, over time.",
+      explainWrong: "Push back the other way. <strong>Don't romanticize empathy as humans-only</strong> — AI is genuinely good at empathetic text generation now. The harder, sharper line is: AI can't tell whether the warmth <em>landed</em>, can't sustain a real relationship over time, and can't bear the consequences of being wrong about what someone needs.",
+      thinker: 'Lens: be tough on the line — it moves in both directions.'
+    },
+    {
+      question: 'Can AI do this?',
+      scenario: '<strong>Scenario:</strong> A board director has spent 30 years in the industry and has friendships with three former senior regulators. Over coffee last month, two of them mentioned the same area of concern in passing. None of it is public. The director realizes the <em>third</em> regulator\'s silence on a related topic is what matters — and that\'s why the acquisition target everyone is bidding up is actually underpriced for regulatory risk.',
       correct: 'no',
-      explainRight: "Right. AI is trained on consensus and converges toward it. The valuable read here is the *contrarian* one — the one the consensus would actively argue against. That's the kind of judgment only a human can hold under pressure.",
-      explainWrong: "Actually no. AI is trained on consensus and converges toward it. The valuable read here is the *contrarian* one — the one the consensus would actively argue against. That's the kind of judgment only a human can hold under pressure.",
-      thinker: 'Lens: Peter Thiel — the contrarian truth.'
+      explainRight: "Right. AI can surface every publicly available regulatory signal. <strong>The director is reading a social-network signal</strong> — three former regulators, two casual mentions, one silence — that lives only in the director's 30-year relationships. No single piece is conclusive. The network is the sensor; the synthesis is judgment; the access cannot be replicated by AI.",
+      explainWrong: "Push back. AI can read every public regulatory signal — that's true. But <strong>the signal in this scenario isn't public</strong>. It's a three-decade social network producing two casual mentions and a meaningful silence. No data set contains it. No model can access it. The network IS the sensor.",
+      thinker: 'Lens: Peter Thiel — the contrarian truth often requires access AI doesn\'t have.'
     }
   ];
 
@@ -2072,11 +2256,11 @@
     quizScoreLabel.textContent = `out of ${quizItems.length}`;
     let msg = '';
     if (quizScore === quizItems.length) {
-      msg = "Perfect read. You've internalized the duet — you can already see where AI lifts and where humans hold the line.";
-    } else if (quizScore >= 4) {
-      msg = "Strong read. You're catching most of the moments where metis matters. The misses are the ones to watch — they're usually the ones that cost most when AI gets put in the wrong seat.";
-    } else if (quizScore >= 2) {
-      msg = "Worth a re-run. The cognitive-work places where AI looks confident but actually needs a human partner are the ones the duet frame is built to surface.";
+      msg = "Perfect read. You've internalized the moved line — you can already see where AI lifts, where humans hold the ground, and where the obvious answer is the wrong answer in both directions.";
+    } else if (quizScore >= 5) {
+      msg = "Strong read. You're catching most of the moments where the line genuinely sits. The misses are the ones to watch — they're usually the ones that cost most when AI gets put in the wrong seat (or kept out of the right one).";
+    } else if (quizScore >= 3) {
+      msg = "Worth a re-run. The line moved more than most people realize — in both directions. AI does some things people think are humans-only; people still do some things AI looks like it can do. The duet frame is built to surface both.";
     } else {
       msg = "<em>This is the most valuable score to start from.</em> Read the eight voices again — most of the misses cluster around the same blind spot, and naming it is half the fix.";
     }
