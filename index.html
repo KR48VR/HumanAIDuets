@@ -19,6 +19,7 @@
     --teal: #0F5E5A;
     --teal-soft: #1A8F88;
     --amber: #C88A1A;
+    --wine: #7D2A4E;
     --line: rgba(21, 25, 42, 0.12);
     --line-strong: rgba(21, 25, 42, 0.22);
     --card-bg: #FFFEFB;
@@ -717,6 +718,221 @@
   .auto-toggle:hover { background: var(--card-bg); }
   .auto-toggle.playing { background: var(--rust); color: var(--cream); border-color: var(--rust); }
   .auto-toggle .play-icon { font-size: 10px; }
+
+  /* ============ NETWORK MAP ============ */
+  .network-wrap {
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    padding: 32px;
+    overflow: hidden;
+  }
+  .network-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .legend-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--cream-deep);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+  }
+  .legend-chip::before {
+    content: "";
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+  .legend-chip.family-local::before { background: var(--rust); }
+  .legend-chip.family-customer::before { background: var(--teal); }
+  .legend-chip.family-ai::before { background: var(--amber); }
+  .legend-chip.family-contra::before { background: var(--wine); }
+  .legend-chip.fle-chip { background: var(--card-bg); }
+  .legend-chip.fle-chip::before {
+    background: transparent;
+    border: 2px dashed var(--ink);
+    width: 12px; height: 12px;
+  }
+  .network-canvas {
+    width: 100%;
+    background: linear-gradient(135deg, var(--cream-deep) 0%, var(--cream) 100%);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .network-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .family-local { fill: var(--rust); }
+  .family-customer { fill: var(--teal); }
+  .family-ai { fill: var(--amber); }
+  .family-contra { fill: var(--wine); }
+  .anchor-glow { fill: var(--rust); opacity: 0.10; }
+  .anchor-bg { fill: var(--ink); stroke: var(--rust); stroke-width: 3; }
+  .anchor-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    fill: var(--rust-soft);
+  }
+  .anchor-text {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--cream);
+  }
+  .node { cursor: pointer; transition: opacity 0.25s ease; }
+  .node-bg {
+    stroke: rgba(255, 255, 255, 0.6);
+    stroke-width: 2.5;
+    transition: filter 0.25s ease, stroke-width 0.25s ease;
+  }
+  .node:hover .node-bg { filter: brightness(1.12); stroke-width: 4; }
+  .node-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    fill: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.06em;
+    pointer-events: none;
+  }
+  .node-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    fill: var(--cream);
+    pointer-events: none;
+  }
+  .node-term {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-style: italic;
+    fill: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+  .fle-only-bg { fill: var(--cream); stroke: var(--ink-soft); stroke-width: 1.5; }
+  .fle-only-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--ink);
+    pointer-events: none;
+  }
+  .fle-only-term {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-style: italic;
+    fill: var(--gray);
+    pointer-events: none;
+  }
+  .fle-ring {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+    opacity: 0.7;
+  }
+  .fle-ring.sharpener {
+    stroke: var(--rust);
+    stroke-width: 2.5;
+    opacity: 0.9;
+  }
+  .fle-label {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--ink-soft);
+    text-anchor: middle;
+  }
+  .fle-sublabel {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    fill: var(--gray);
+    font-style: italic;
+    text-anchor: middle;
+  }
+  .conn {
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    transition: stroke-opacity 0.3s ease, stroke-width 0.3s ease;
+    pointer-events: none;
+  }
+  .conn.spoke {
+    stroke: var(--ink-soft);
+    stroke-opacity: 0.08;
+  }
+  .conn.cross { stroke-opacity: 0.22; }
+  .conn.cross.fam-local { stroke: var(--rust); }
+  .conn.cross.fam-ai { stroke: var(--amber); }
+  .conn.cross.fam-contra { stroke: var(--wine); }
+  .conn.cross.cross-fam {
+    stroke: var(--ink-soft);
+    stroke-dasharray: 5 4;
+  }
+  .node.dimmed { opacity: 0.28; }
+  .conn.active {
+    stroke-opacity: 0.95 !important;
+    stroke-width: 3;
+  }
+  .network-caption {
+    background: var(--cream-deep);
+    border-radius: 14px;
+    padding: 24px 28px;
+    border-left: 4px solid var(--rust);
+    min-height: 130px;
+  }
+  .caption-default {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .caption-default strong { color: var(--ink); font-weight: 600; }
+  .caption-active .caption-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .caption-active .caption-role {
+    font-size: 11px;
+    color: var(--rust);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+  .caption-active .caption-conns {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .caption-active .caption-conns strong { color: var(--ink); font-weight: 600; }
+  .caption-active .caption-conns em { font-style: italic; color: var(--rust); }
+  @media (max-width: 880px) {
+    .network-wrap { padding: 20px; }
+    .network-canvas { padding: 8px; }
+    .network-legend { gap: 6px; padding-bottom: 16px; margin-bottom: 16px; }
+    .legend-chip { font-size: 11px; padding: 5px 10px; }
+    .network-caption { padding: 18px 22px; }
+  }
 
   /* ============ ONE SHAPE ============ */
   .one-shape {
@@ -1531,6 +1747,7 @@
       <li><a href="#linemoved">The shift</a></li>
       <li><a href="#voices">Voices</a></li>
       <li><a href="#shape">Shape</a></li>
+      <li><a href="#network">Network</a></li>
       <li><a href="#why">Why AI Can't</a></li>
       <li><a href="#duet">The Duet</a></li>
       <li><a href="#builder">Builder</a></li>
@@ -1696,10 +1913,151 @@
   </div>
 </section>
 
+<!-- NETWORK MAP -->
+<section id="network">
+  <div class="container">
+    <div class="section-num reveal">05 · Interactive</div>
+    <h2 class="reveal delay-1">How the voices connect — <em>the network behind the brief</em>.</h2>
+    <p class="section-lede reveal delay-2">Each voice is sharp on its own. The reason the brief holds together is that they're <strong>kin</strong> — same family, different vocabularies. Hover any node to see its links and its role. The Four-Lens Engine (dashed rings around <em>Marks · Drucker · Graham · Hayek</em>, sharpened by Thiel) sits as the discipline that runs decisions through several lenses at once.</p>
+
+    <div class="network-wrap reveal delay-3">
+      <div class="network-legend">
+        <div class="legend-chip family-local">Knowledge is local</div>
+        <div class="legend-chip family-customer">Customer reality</div>
+        <div class="legend-chip family-ai">AI's nature</div>
+        <div class="legend-chip family-contra">Contrarian</div>
+        <div class="legend-chip fle-chip">Four-Lens Engine member</div>
+      </div>
+
+      <div class="network-canvas">
+        <svg viewBox="0 0 1000 720" class="network-svg" xmlns="http://www.w3.org/2000/svg">
+
+          <text x="700" y="48" class="fle-label">Four-Lens Engine — Stack #11</text>
+          <text x="700" y="68" class="fle-sublabel">Marks · Drucker · Graham · Hayek · sharpened by Thiel</text>
+
+          <g class="connections-spokes">
+            <line class="conn spoke" x1="500" y1="360" x2="180" y2="200" data-pair="scott"/>
+            <line class="conn spoke" x1="500" y1="360" x2="380" y2="140" data-pair="hayek"/>
+            <line class="conn spoke" x1="500" y1="360" x2="620" y2="140" data-pair="drucker"/>
+            <line class="conn spoke" x1="500" y1="360" x2="130" y2="360" data-pair="sutherland"/>
+            <line class="conn spoke" x1="500" y1="360" x2="180" y2="520" data-pair="hassabis"/>
+            <line class="conn spoke" x1="500" y1="360" x2="380" y2="590" data-pair="pattern"/>
+            <line class="conn spoke" x1="500" y1="360" x2="620" y2="590" data-pair="thiel"/>
+            <line class="conn spoke" x1="500" y1="360" x2="820" y2="520" data-pair="contra"/>
+          </g>
+
+          <g class="connections-cross">
+            <line class="conn cross fam-local" x1="180" y1="200" x2="380" y2="140" data-from="scott" data-to="hayek"/>
+            <line class="conn cross fam-local" x1="180" y1="200" x2="130" y2="360" data-from="scott" data-to="sutherland"/>
+            <line class="conn cross fam-local" x1="130" y1="360" x2="380" y2="140" data-from="sutherland" data-to="hayek"/>
+            <line class="conn cross fam-ai" x1="180" y1="520" x2="380" y2="590" data-from="hassabis" data-to="pattern"/>
+            <line class="conn cross fam-contra" x1="620" y1="590" x2="820" y2="520" data-from="thiel" data-to="contra"/>
+            <line class="conn cross cross-fam" x1="380" y1="140" x2="620" y2="140" data-from="hayek" data-to="drucker"/>
+            <line class="conn cross cross-fam" x1="180" y1="200" x2="620" y2="140" data-from="scott" data-to="drucker"/>
+            <line class="conn cross cross-fam" x1="130" y1="360" x2="620" y2="140" data-from="sutherland" data-to="drucker"/>
+            <line class="conn cross cross-fam" x1="380" y1="590" x2="620" y2="590" data-from="pattern" data-to="thiel"/>
+            <line class="conn cross cross-fam" x1="180" y1="200" x2="180" y2="520" data-from="scott" data-to="hassabis"/>
+            <line class="conn cross cross-fam" x1="380" y1="140" x2="820" y2="520" data-from="hayek" data-to="contra"/>
+          </g>
+
+          <g class="node node-center">
+            <circle cx="500" cy="360" r="100" class="anchor-glow"/>
+            <circle cx="500" cy="360" r="82" class="anchor-bg"/>
+            <text x="500" y="345" class="anchor-label" text-anchor="middle">The shared shape</text>
+            <text x="500" y="372" class="anchor-text" text-anchor="middle">Knowledge is local,</text>
+            <text x="500" y="392" class="anchor-text" text-anchor="middle">live, built in context.</text>
+          </g>
+
+          <g class="node voice-node" data-node="scott" data-family="local" data-conns="hayek sutherland drucker hassabis">
+            <circle cx="180" cy="200" r="50" class="node-bg family-local"/>
+            <text x="180" y="190" class="node-num" text-anchor="middle">01</text>
+            <text x="180" y="208" class="node-name" text-anchor="middle">Scott</text>
+            <text x="180" y="226" class="node-term" text-anchor="middle">metis</text>
+          </g>
+
+          <g class="node voice-node fle-member" data-node="hayek" data-family="local" data-conns="scott sutherland drucker contra">
+            <circle cx="380" cy="140" r="60" class="fle-ring"/>
+            <circle cx="380" cy="140" r="50" class="node-bg family-local"/>
+            <text x="380" y="130" class="node-num" text-anchor="middle">02</text>
+            <text x="380" y="148" class="node-name" text-anchor="middle">Hayek</text>
+            <text x="380" y="166" class="node-term" text-anchor="middle">knowledge problem</text>
+          </g>
+
+          <g class="node voice-node fle-member" data-node="drucker" data-family="customer" data-conns="scott sutherland hayek">
+            <circle cx="620" cy="140" r="60" class="fle-ring"/>
+            <circle cx="620" cy="140" r="50" class="node-bg family-customer"/>
+            <text x="620" y="130" class="node-num" text-anchor="middle">03</text>
+            <text x="620" y="148" class="node-name" text-anchor="middle">Drucker</text>
+            <text x="620" y="166" class="node-term" text-anchor="middle">create a customer</text>
+          </g>
+
+          <g class="node voice-node" data-node="sutherland" data-family="local" data-conns="scott hayek drucker">
+            <circle cx="130" cy="360" r="50" class="node-bg family-local"/>
+            <text x="130" y="350" class="node-num" text-anchor="middle">04</text>
+            <text x="130" y="368" class="node-name" text-anchor="middle">Sutherland</text>
+            <text x="130" y="386" class="node-term" text-anchor="middle">doorman fallacy</text>
+          </g>
+
+          <g class="node voice-node" data-node="hassabis" data-family="ai" data-conns="pattern scott">
+            <circle cx="180" cy="520" r="50" class="node-bg family-ai"/>
+            <text x="180" y="510" class="node-num" text-anchor="middle">05</text>
+            <text x="180" y="528" class="node-name" text-anchor="middle">Hassabis</text>
+            <text x="180" y="546" class="node-term" text-anchor="middle">compressed residue</text>
+          </g>
+
+          <g class="node voice-node fle-member" data-node="thiel" data-family="contra" data-conns="contra pattern">
+            <circle cx="620" cy="590" r="60" class="fle-ring sharpener"/>
+            <circle cx="620" cy="590" r="50" class="node-bg family-contra"/>
+            <text x="620" y="580" class="node-num" text-anchor="middle">06</text>
+            <text x="620" y="598" class="node-name" text-anchor="middle">Thiel</text>
+            <text x="620" y="616" class="node-term" text-anchor="middle">contrarian truth</text>
+          </g>
+
+          <g class="node voice-node" data-node="pattern" data-family="ai" data-conns="hassabis thiel">
+            <circle cx="380" cy="590" r="50" class="node-bg family-ai"/>
+            <text x="380" y="580" class="node-num" text-anchor="middle">07</text>
+            <text x="380" y="598" class="node-name" text-anchor="middle">Pattern Break</text>
+            <text x="380" y="616" class="node-term" text-anchor="middle">SAAY-internal</text>
+          </g>
+
+          <g class="node voice-node" data-node="contra" data-family="contra" data-conns="thiel hayek">
+            <circle cx="820" cy="520" r="50" class="node-bg family-contra"/>
+            <text x="820" y="510" class="node-num" text-anchor="middle">08</text>
+            <text x="820" y="528" class="node-name" text-anchor="middle">Contrarian</text>
+            <text x="820" y="546" class="node-term" text-anchor="middle">habit</text>
+          </g>
+
+          <g class="node fle-only" data-node="graham" data-family="fle" data-conns="">
+            <circle cx="820" cy="200" r="42" class="fle-ring"/>
+            <circle cx="820" cy="200" r="34" class="node-bg fle-only-bg"/>
+            <text x="820" y="198" class="fle-only-name" text-anchor="middle">Graham</text>
+            <text x="820" y="214" class="fle-only-term" text-anchor="middle">margin of safety</text>
+          </g>
+
+          <g class="node fle-only" data-node="marks" data-family="fle" data-conns="">
+            <circle cx="870" cy="360" r="42" class="fle-ring"/>
+            <circle cx="870" cy="360" r="34" class="node-bg fle-only-bg"/>
+            <text x="870" y="358" class="fle-only-name" text-anchor="middle">Marks</text>
+            <text x="870" y="374" class="fle-only-term" text-anchor="middle">second-level</text>
+          </g>
+
+        </svg>
+      </div>
+
+      <div class="network-caption">
+        <div class="caption-default">
+          <strong>Hover or tap any node</strong> to see what it links to and how it fits in the network. The shared shape sits at the center — every voice connects to it. Each voice also connects to its kin in adjacent families. The Four-Lens Engine members (dashed rings) sit on top as a separate discipline: <em>run decisions through several lenses at once before committing.</em>
+        </div>
+        <div class="caption-active" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- WHY AI CAN'T -->
 <section id="why">
   <div class="container">
-    <div class="section-num reveal">05 · Part A</div>
+    <div class="section-num reveal">06 · Part A</div>
     <h2 class="reveal delay-1">Why AI cannot replace everything humans do.</h2>
     <p class="section-lede reveal delay-2">Picture AI as <strong>the world's most extraordinary photograph</strong> of all the work humans have ever done. Stunning resolution. Every detail captured. You can study it forever. But the photograph cannot take the <em>next</em> photograph — that requires standing where the camera stands, in the new moment, in new light.</p>
 
@@ -1728,7 +2086,7 @@
 <!-- DUET -->
 <section id="duet">
   <div class="container">
-    <div class="section-num reveal">06 · Part B</div>
+    <div class="section-num reveal">07 · Part B</div>
     <h2 class="reveal delay-1">Why the future of innovation is <em>a duet</em>.</h2>
     <p class="section-lede reveal delay-2">If AI is frozen-wisdom-at-scale and humans are live-wisdom-in-context, the best innovation isn't either alone. It's the <strong>handshake</strong> between them.</p>
 
@@ -1770,7 +2128,7 @@
 <!-- DUET BUILDER -->
 <section id="builder">
   <div class="container">
-    <div class="section-num reveal">07 · Interactive</div>
+    <div class="section-num reveal">08 · Interactive</div>
     <h2 class="reveal delay-1">Build a duet for your own work.</h2>
     <p class="section-lede reveal delay-2">Pick the kind of task you're thinking about. The page shows what AI should do, what only the human should do, and why neither alone is enough.</p>
 
@@ -1793,7 +2151,7 @@
 <!-- QUIZ -->
 <section id="quiz">
   <div class="container">
-    <div class="section-num reveal">08 · Interactive</div>
+    <div class="section-num reveal">09 · Interactive</div>
     <h2 class="reveal delay-1">Can AI do this — yes or no?</h2>
     <p class="section-lede reveal delay-2">Six real cognitive-work moments. For each one, decide whether today's AI can handle it on its own. Then see which thinker explains the answer.</p>
 
@@ -1842,7 +2200,7 @@
 <!-- IMPLICATIONS -->
 <section id="implications">
   <div class="container">
-    <div class="section-num reveal">09</div>
+    <div class="section-num reveal">10</div>
     <h2 class="reveal delay-1">Three implications for the C-suite.</h2>
     <p class="section-lede reveal delay-2">Concrete moves that follow from the frame.</p>
 
@@ -1875,7 +2233,7 @@
 <!-- SCHEMATIC -->
 <section>
   <div class="container">
-    <div class="section-num reveal">10</div>
+    <div class="section-num reveal">11</div>
     <h2 class="reveal delay-1">The whole argument in one picture.</h2>
     <p class="section-lede reveal delay-2">Drop this directly into NotebookLM or any infographic tool. Each box becomes a panel; each arrow a transition.</p>
 
@@ -1904,7 +2262,7 @@
 <!-- CLOSING TEST -->
 <section>
   <div class="container">
-    <div class="section-num reveal">11</div>
+    <div class="section-num reveal">12</div>
     <h2 class="reveal delay-1">The test you can use this week.</h2>
     <div class="test-block reveal delay-2">
       <div class="test-label">A single sentence to carry into any decision</div>
@@ -2276,6 +2634,112 @@
   });
 
   loadQuiz();
+
+  // ============ NETWORK MAP ============
+  const networkNodes = document.querySelectorAll('.voice-node, .fle-only');
+  const networkConnections = document.querySelectorAll('.conn');
+  const captionDefault = document.querySelector('.caption-default');
+  const captionActive = document.querySelector('.caption-active');
+
+  const nodeInfo = {
+    scott: {
+      name: 'James C. Scott — metis',
+      role: 'Knowledge is local · Voice 01',
+      desc: "The anchor of the <em>Knowledge-is-local</em> family. Live, in-context wisdom that resists transplant. Connects to <strong>Hayek</strong> (same family — scattered local knowledge), <strong>Sutherland</strong> (same family — invisible local work), <strong>Drucker</strong> (the customer has their own metis the producer cannot see), and <strong>Hassabis</strong> (direct opposition across the diagram — live wisdom vs. frozen residue from training)."
+    },
+    hayek: {
+      name: 'Friedrich Hayek — the knowledge problem',
+      role: 'Knowledge is local · Voice 02 · Four-Lens Engine member',
+      desc: "Sits in two roles. As a Voice: useful knowledge is scattered across millions of minds and no central system can collect it. As FLE member: the lens that asks <em>what knowledge are we collectively unable to centralize?</em> Connects to <strong>Scott</strong> and <strong>Sutherland</strong> (same family), <strong>Drucker</strong> (both about external/scattered knowledge), and <strong>the Contrarian habit</strong> (the second-most-obvious move is often a local-knowledge edge)."
+    },
+    drucker: {
+      name: 'Peter Drucker — create a customer',
+      role: 'Customer reality · Voice 03 · Four-Lens Engine member',
+      desc: "Sits in two roles. As a Voice: the customer's reality is the test, not the spec. As FLE member: the outside-in lens. Connects to <strong>Scott</strong> (the customer has metis), <strong>Sutherland</strong> (invisible work keeps customers), and <strong>Hayek</strong> (both about knowledge outside the producer)."
+    },
+    sutherland: {
+      name: 'Rory Sutherland — the doorman fallacy',
+      role: 'Knowledge is local · Voice 04',
+      desc: "The counterfactual cousin. The most valuable work is the bad outcomes that did not happen because someone quietly prevented them. Connects to <strong>Scott</strong> and <strong>Hayek</strong> (same family — metis as the unwritten skill) and <strong>Drucker</strong> (invisible work keeps customers)."
+    },
+    hassabis: {
+      name: 'Demis Hassabis — compressed residue of experience',
+      role: "AI's nature · Voice 05",
+      desc: "Names what AI actually IS — yesterday's wisdom concentrated. Live experience is exactly what AI doesn't have. Connects to <strong>Pattern Break</strong> (when AI's training doesn't fit the new substrate) and <strong>Scott</strong> (direct opposition across the diagram — frozen residue vs. live metis)."
+    },
+    thiel: {
+      name: 'Peter Thiel — the contrarian truth',
+      role: 'Contrarian · Voice 06 · Four-Lens Engine sharpener',
+      desc: "Sits in two roles. As a Voice: the valuable truth requires skin in the game. As FLE sharpener (the only rust-ringed node): forces the four lenses to look for what consensus is missing. Connects to <strong>the Contrarian habit</strong> (same family) and <strong>Pattern Break</strong> (consensus may not apply to a new context)."
+    },
+    pattern: {
+      name: 'Pattern Break — substrate-changed check',
+      role: "AI's nature · Voice 07 · SAAY-internal",
+      desc: "The catch when the old playbook still SOUNDS right but the underlying substrate has changed. Connects to <strong>Hassabis</strong> (AI is trained on the old substrate — Pattern Break is the moment a human says 'stop applying it') and <strong>Thiel</strong> (consensus may not apply to a new context)."
+    },
+    contra: {
+      name: 'The contrarian habit — your own',
+      role: 'Contrarian · Voice 08',
+      desc: "Reach for the second-most-obvious move; the first has already been arbitraged. Connects to <strong>Thiel</strong> (same family — the contrarian truth) and <strong>Hayek</strong> (the second-most-obvious is often the local-knowledge edge that broadcast knowledge missed)."
+    },
+    marks: {
+      name: 'Howard Marks — second-level thinking',
+      role: 'Four-Lens Engine member only',
+      desc: "Not one of the eight voices, but a member of the <em>Four-Lens Engine</em>. Second-level thinking: <em>what does consensus believe, and what's the next layer below?</em> FLE member alongside Drucker, Graham, and Hayek; sharpened by Thiel."
+    },
+    graham: {
+      name: 'Benjamin Graham — margin of safety',
+      role: 'Four-Lens Engine member only',
+      desc: "Not one of the eight voices, but a member of the <em>Four-Lens Engine</em>. Margin of safety: <em>don't bet on point estimates; bet on situations where you can be wrong and still survive.</em> FLE member alongside Drucker, Hayek, and Marks; sharpened by Thiel."
+    }
+  };
+
+  function activateNetworkNode(node) {
+    const id = node.dataset.node;
+    const conns = (node.dataset.conns || '').trim().split(/\s+/).filter(Boolean);
+    networkNodes.forEach(n => {
+      if (n === node || conns.includes(n.dataset.node)) {
+        n.classList.remove('dimmed');
+      } else {
+        n.classList.add('dimmed');
+      }
+    });
+    networkConnections.forEach(c => {
+      const from = c.dataset.from;
+      const to = c.dataset.to;
+      const pair = c.dataset.pair;
+      if (pair === id || from === id || to === id) {
+        c.classList.add('active');
+      } else {
+        c.classList.remove('active');
+      }
+    });
+    if (nodeInfo[id] && captionActive && captionDefault) {
+      captionDefault.style.display = 'none';
+      captionActive.style.display = 'block';
+      captionActive.innerHTML = `
+        <div class="caption-name">${nodeInfo[id].name}</div>
+        <div class="caption-role">${nodeInfo[id].role}</div>
+        <div class="caption-conns">${nodeInfo[id].desc}</div>
+      `;
+    }
+  }
+
+  function deactivateNetworkNodes() {
+    networkNodes.forEach(n => n.classList.remove('dimmed'));
+    networkConnections.forEach(c => c.classList.remove('active'));
+    if (captionDefault && captionActive) {
+      captionDefault.style.display = 'block';
+      captionActive.style.display = 'none';
+    }
+  }
+
+  networkNodes.forEach(node => {
+    node.addEventListener('mouseenter', () => activateNetworkNode(node));
+    node.addEventListener('mouseleave', () => deactivateNetworkNodes());
+    node.addEventListener('click', () => activateNetworkNode(node));
+  });
+
   updateProgress();
   updateNav();
 </script>
